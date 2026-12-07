@@ -24,6 +24,10 @@ jobs:
           python-version: '3.12'
       - name: Lire Bonial, kaufDA et Tiendeo
         run: python .github/scripts/catalogues_bonial.py
+      - name: Tester l’extraction des prix alimentaires
+        run: python -m unittest discover -s .github/scripts -p "test_prix_supermarches.py"
+      - name: Préparer les prix alimentaires des catalogues
+        run: python .github/scripts/prix_supermarches.py
       - name: Enregistrer
         run: |
           git config user.name 'github-actions[bot]'
